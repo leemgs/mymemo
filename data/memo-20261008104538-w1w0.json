@@ -1,11 +1,12 @@
 {
   "id": "20261008104538-w1w0",
   "title": "논문 Prompt: ACL 학회의 제출규약 + 논문기여도 검사",
-  "content": "ACL 학회의 논문 제출 규약상 desk reject 유발 요소가 남아 있는지 점검해줘. \nACL 학회 리뷰어들로부터 논문이 선택되어 accept되기 위해 남아 있는 todo들이 있는지 점검해줘.",
+  "content": "ACL 학회의 논문 제출 규약상 desk reject 유발 요소가 남아 있는지 점검해줘. \nACL 학회 리뷰어들로부터 논문이 선택되어 accept되기 위해 남아 있는 todo들이 있는지 점검해주세요.",
   "tags": [
     "paper"
   ],
   "color": "",
   "attachments": [],
-  "createdAt": "2026-10-08T01:45:38.457Z"
+  "createdAt": "2026-10-08T01:45:38.457Z",
+  "updatedAt": "2026-12-04T05:47:37.599Z"
 }
