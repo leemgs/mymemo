@@ -115,7 +115,11 @@
       "lock.error": "암호가 올바르지 않습니다",
       "search.empty": "🔍 검색/필터 결과가 없습니다.",
       "perpage.label": "페이지당",
-      "perpage.suffix": "개 표시"
+      "perpage.suffix": "개 표시",
+      "sort.label": "정렬",
+      "sort.new": "최신순",
+      "sort.old": "오래된순",
+      "sort.title": "제목순"
     },
     en: {
       "admin.btn": "⚙ Admin Settings",
@@ -213,7 +217,11 @@
       "lock.error": "Incorrect password",
       "search.empty": "🔍 No results for current search/filter.",
       "perpage.label": "Per page",
-      "perpage.suffix": "items"
+      "perpage.suffix": "items",
+      "sort.label": "Sort",
+      "sort.new": "Newest first",
+      "sort.old": "Oldest first",
+      "sort.title": "Title (A–Z)"
     }
   };
   function T(key) {
@@ -232,8 +240,8 @@
     });
     // Mark active lang button
     var koBtn = document.getElementById("langKo"), enBtn = document.getElementById("langEn");
-    if (koBtn) koBtn.classList.toggle("active", currentLang === "ko");
-    if (enBtn) enBtn.classList.toggle("active", currentLang === "en");
+    if (koBtn) { koBtn.classList.toggle("active", currentLang === "ko"); koBtn.setAttribute("aria-pressed", String(currentLang === "ko")); }
+    if (enBtn) { enBtn.classList.toggle("active", currentLang === "en"); enBtn.setAttribute("aria-pressed", String(currentLang === "en")); }
   }
   function setLang(lang) {
     currentLang = lang;
@@ -859,6 +867,23 @@
   var activeQuery = "";
   var activeTags = {};       // { tag: true } 선택된 태그
   var activeTagCount = 0;
+  var SORT_KEY = "mymemo_sort";
+  var activeSort = (function () {
+    try { return localStorage.getItem(SORT_KEY) || "new"; } catch (e) { return "new"; }
+  })();
+  function sortMemos(list) {
+    var arr = list.slice();
+    if (activeSort === "old") {
+      arr.sort(function (a, b) { return String(a.createdAt || "").localeCompare(String(b.createdAt || "")); });
+    } else if (activeSort === "title") {
+      arr.sort(function (a, b) {
+        return String(a.title || "").localeCompare(String(b.title || ""), currentLang === "en" ? "en" : "ko");
+      });
+    } else {
+      arr.sort(function (a, b) { return String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
+    }
+    return arr;
+  }
   var EMPTY_DEFAULT_HTML = (emptyState.querySelector("p") || {}).innerHTML || "";
 
   function buildTagFilter() {
@@ -902,6 +927,7 @@
       }
       return true;
     });
+    filtered = sortMemos(filtered);
     var filtersActive = !!q || selTags.length > 0;
     var p = emptyState.querySelector("p");
     if (p) p.innerHTML = filtersActive ? T("search.empty") : T("empty.text");
@@ -956,7 +982,7 @@
     }
     if (m.attachments && m.attachments.length) {
       html += '<div class="memo-attachments">' + m.attachments.map(function (a) {
-        return '<a class="attachment-link" href="' + esc(store.attachmentUrl(a.stored)) +
+        return '<a class="attachment-link" href="' + escAttr(store.attachmentUrl(a.stored)) +
           '" target="_blank" rel="noopener">📎 ' + esc(a.name) +
           (a.size ? ' <span style="color:#8a94a6">(' + humanSize(a.size) + ")</span>" : "") + "</a>";
       }).join("") + "</div>";
@@ -1142,7 +1168,7 @@
     atts.forEach(function (a) {
       var row = document.createElement("label");
       row.className = "existing-attach-item";
-      row.innerHTML = '<input type="checkbox" checked data-stored="' + esc(a.stored) + '" /> ' +
+      row.innerHTML = '<input type="checkbox" checked data-stored="' + escAttr(a.stored) + '" /> ' +
         '<span>📎 ' + esc(a.name) + (a.size ? " (" + humanSize(a.size) + ")" : "") + "</span>";
       listEl.appendChild(row);
     });
@@ -1407,6 +1433,16 @@
       localStorage.setItem(PERPAGE_KEY, PAGE_SIZE);
       renderedCount = 0;
       refreshView();
+    });
+  }());
+  (function () {
+    var sel = $("sortSelect");
+    if (!sel) return;
+    sel.value = activeSort;
+    sel.addEventListener("change", function () {
+      activeSort = this.value || "new";
+      try { localStorage.setItem(SORT_KEY, activeSort); } catch (e) {}
+      applyFilter();
     });
   }());
   $("searchInput").addEventListener("input", function () {

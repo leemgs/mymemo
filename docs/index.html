@@ -7,7 +7,11 @@
        바꾸지 않도록, 이 사이트가 라이트 전용임을 브라우저에 명시한다. -->
   <meta name="color-scheme" content="light" />
   <meta name="supported-color-schemes" content="light" />
+  <meta name="description" content="Git 저장소에 바로 커밋되는 온라인 포스트잇 메모장 — 검색, 태그, 첨부파일, 접근 코드 게이트." />
+  <meta name="theme-color" content="#2f80ed" />
   <title>My Memo</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📢</text></svg>" />
   <!-- Versioned URLs prevent GitHub Pages/mobile browser caches from keeping an
        older renderer after URL-link behavior is deployed. -->
@@ -39,8 +43,8 @@
       </h1>
       <div class="header-right">
         <div class="lang-switch">
-          <button type="button" class="lang-btn" id="langKo">KO</button>
-          <button type="button" class="lang-btn" id="langEn">EN</button>
+          <button type="button" class="lang-btn" id="langKo" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
         </div>
         <a class="github-link" href="https://github.com/leemgs/mymemo/" target="_blank" rel="noopener" data-i18n-title="github.title" title="GitHub 저장소 열기" aria-label="GitHub 저장소">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor">
@@ -61,6 +65,14 @@
         <input type="search" id="searchInput" data-i18n-ph="search.placeholder" placeholder="제목·내용·태그 검색" autocomplete="off" />
         <button type="button" class="search-clear" id="searchClear" hidden aria-label="검색 지우기">×</button>
       </div>
+      <label class="sort-box" for="sortSelect">
+        <span class="sort-label" data-i18n="sort.label">정렬</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="new" data-i18n="sort.new">최신순</option>
+          <option value="old" data-i18n="sort.old">오래된순</option>
+          <option value="title" data-i18n="sort.title">제목순</option>
+        </select>
+      </label>
       <div class="tag-filter" id="tagFilter" hidden></div>
     </div>
 
@@ -114,7 +126,7 @@
     <div class="modal">
       <div class="modal-header">
         <h2 id="memoModalTitle">새 메모 작성</h2>
-        <button class="modal-close" id="modalClose">&times;</button>
+        <button class="modal-close" id="modalClose" aria-label="닫기" title="닫기">&times;</button>
       </div>
       <form id="memoForm" class="modal-body">
         <label class="field">
@@ -157,7 +169,7 @@
     <div class="modal">
       <div class="modal-header">
         <h2>⚙ 관리자 설정</h2>
-        <button class="modal-close" id="adminClose">&times;</button>
+        <button class="modal-close" id="adminClose" aria-label="닫기" title="닫기">&times;</button>
       </div>
       <div class="modal-body">
         <label class="field">
@@ -275,6 +287,6 @@
   <script src="config.js"></script>
   <script src="js/auth.js"></script>
   <script src="assets/site.js?v=20261123-access-gate"></script>
-  <script src="js/app.js?v=20260807-action-icons"></script>
+  <script src="js/app.js?v=20261219-modern-ui"></script>
 </body>
 </html>

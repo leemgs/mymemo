@@ -157,7 +157,7 @@
     document.documentElement.lang = lang;
     document.title = lang === "en" ? "My Memo" : "My Memo";
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      var active = btn.getAttribute("data-lang") === lang;
+      var active = (btn.getAttribute("data-lang") || (btn.id === "langEn" ? "en" : btn.id === "langKo" ? "ko" : "")) === lang;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
@@ -187,8 +187,8 @@
     apply(document.body);
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var next = btn.getAttribute("data-lang");
-        if (next === lang) return;
+        var next = btn.getAttribute("data-lang") || (btn.id === "langEn" ? "en" : btn.id === "langKo" ? "ko" : null);
+        if (!next || next === lang) return;
         localStorage.setItem(STORAGE_KEY, next);
         location.reload();
       });

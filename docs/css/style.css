@@ -4,7 +4,8 @@
   --bg: #eef1f5;
   --card-bg: #ffffff;
   --text: #1f2733;
-  --text-muted: #8a94a6;
+  --text-muted: #5b6675;
+  --warm: #e07a2f;
   --border: #e6e9ef;
   --accent: #2f80ed;
   --accent-hover: #1f6fe0;
@@ -13,7 +14,7 @@
   --shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.06);
   --shadow-lg: 0 10px 30px rgba(16, 24, 40, 0.18);
   --danger: #e05252;
-  --font-ui: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Pretendard Variable", "Pretendard", "Inter", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -113,10 +114,16 @@ body.locked { overflow: hidden; }
 body {
   margin: 0;
   font-family: var(--font-ui);
-  background: var(--bg);
+  background:
+    radial-gradient(900px 420px at 90% -10%, rgba(47, 128, 237, 0.10), transparent 60%),
+    radial-gradient(700px 360px at -10% 0%, rgba(224, 122, 47, 0.08), transparent 55%),
+    var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
 }
+:focus-visible { outline: 3px solid rgba(47, 128, 237, 0.5); outline-offset: 2px; }
 
 /* Form controls do not consistently inherit the page font across browsers. */
 button,
@@ -134,10 +141,11 @@ textarea {
 
 /* Header */
 .header-card {
-  background: var(--card-bg);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 26px 30px;
+  background: linear-gradient(130deg, #ffffff 0%, #f6f9ff 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(16, 24, 40, 0.08);
+  padding: 24px 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -237,8 +245,8 @@ textarea {
 .lang-btn {
   background: none;
   border: none;
-  border-radius: 6px;
-  padding: 5px 9px;
+  border-radius: 8px;
+  padding: 7px 11px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--text-muted);
@@ -278,16 +286,23 @@ textarea {
 /* Memo grid */
 /* 검색 & 태그 필터 바 */
 .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
   background: var(--card-bg, #fff);
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   box-shadow: var(--shadow);
   padding: 14px 16px;
   margin-bottom: 20px;
 }
 .search-box {
+  flex: 1 1 260px;
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   background: #f3f5f9;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -304,15 +319,37 @@ textarea {
 }
 .search-clear {
   border: none;
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.32);
   color: #fff;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 15px;
-  line-height: 18px;
+  font-size: 16px;
+  line-height: 24px;
   padding: 0;
+}
+.sort-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f3f5f9;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.sort-select {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 2px;
+  outline: none;
 }
 .tag-filter {
   display: flex;
@@ -325,7 +362,8 @@ textarea {
   color: #45505f;
   border: 1px solid transparent;
   border-radius: 20px;
-  padding: 5px 12px;
+  min-height: 34px;
+  padding: 6px 13px;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -507,13 +545,13 @@ textarea {
   padding-top: 8px;
 }
 .memo-date {
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(0, 0, 0, 0.62);
   font-size: 13px;
 }
 .memo-actions { display: flex; flex: 0 0 auto; gap: 6px; }
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   background: var(--dark-btn);
   color: #fff;
   border: none;
@@ -589,6 +627,7 @@ textarea {
   transition: transform 0.12s, background 0.15s;
 }
 .fab:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.fab:focus-visible { outline: 3px solid rgba(47, 128, 237, 0.5); outline-offset: 3px; }
 
 /* Modal */
 .modal-overlay {
@@ -862,3 +901,25 @@ textarea {
 }
 .toast.err { background: var(--danger); }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---- 2026-12-19: 모바일 터치 영역(44px) 및 가독성 보강 ---- */
+@media (max-width: 720px) {
+  .lang-btn { min-width: 44px; min-height: 40px; }
+  .btn-admin { min-height: 44px; }
+  .github-link { width: 44px; height: 44px; }
+  .tag-chip { min-height: 40px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .modal-close { width: 44px; height: 44px; }
+  .btn-primary, .btn-secondary, .lock-btn { min-height: 46px; }
+  .sort-box { flex: 1 1 150px; justify-content: space-between; }
+  .sort-select { flex: 1; }
+  .container { padding: 16px 14px 90px; }
+  .header-card { padding: 18px 18px; }
+  .filter-bar { padding: 12px; }
+  .search-clear { width: 30px; height: 30px; }
+  .memo-card { padding: 24px 16px 14px; }
+  .tag-filter { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation-duration: 0.01ms !important; }
+}
