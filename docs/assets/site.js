@@ -5,7 +5,11 @@
  *  - 접속 코드의 SHA-256 해시 목록은 docs/config/access.json 에만 보관합니다
  *    (평문 비밀번호는 저장하지 않음).
  *  - 입력한 코드를 브라우저에서 SHA-256 으로 해시한 뒤 access.json 의 digest 와
- *    비교해, 하나라도 일치하면 sessionStorage 에 접근 허용 상태를 기록합니다.
+ *    비교해, 하나라도 일치하면 일치한 digest 를 localStorage 의 공통 키
+ *    (leemgs_pages_access_v1)에 기록합니다. leemgs.github.io 의 다른 프로젝트
+ *    사이트와 같은 origin 이라 한 번 입력하면 브라우저를 닫았다 열거나 다른
+ *    프로젝트로 옮겨도 다시 입력하지 않아도 됩니다. access.json 에서 해당 digest 가
+ *    빠지면 기존 허용은 자동으로 무효화됩니다.
  *
  * ⚠️ 정적 사이트의 간단한 접근 제한이며, 민감정보 보호 목적이 아닙니다.
  *    해시가 클라이언트에 노출되므로 진짜 보안 경계로 사용하지 마세요.
@@ -18,6 +22,7 @@
   "use strict";
 
   var UNLOCK_KEY = "mymemo_unlocked";
+  var SHARED_KEY = "leemgs_pages_access_v1"; // leemgs.github.io 공통 허용 키
   // access.json 위치: 현재 페이지(docs/index.html) 기준 상대 경로.
   var ACCESS_URL = "config/access.json";
 
@@ -84,6 +89,20 @@
     if (input) { input.value = ""; input.focus(); }
   }
 
+  // 공통 키(localStorage)에서 허용된 digest 를 읽는다. 막힌 환경은 sessionStorage 로 폴백.
+  function readSharedGrant() {
+    try { var v = localStorage.getItem(SHARED_KEY); if (v) return String(v).toLowerCase(); } catch (e) {}
+    try { var s = sessionStorage.getItem(SHARED_KEY); if (s) return String(s).toLowerCase(); } catch (e) {}
+    return "";
+  }
+
+  // 공통 키에 일치한 digest 를 기록한다. leemgs.github.io 의 모든 게이트 사이트가 공유한다.
+  function writeSharedGrant(digest) {
+    var d = String(digest || "").toLowerCase();
+    try { localStorage.setItem(SHARED_KEY, d); } catch (e) {}
+    try { sessionStorage.setItem(SHARED_KEY, d); } catch (e) {}
+  }
+
   // 입력한 접속 코드를 검증해 일치하면 잠금을 해제한다.
   function unlock() {
     var val = input ? input.value : "";
@@ -92,6 +111,7 @@
       .then(function (res) {
         var hex = res[0], digests = res[1];
         if (digests.indexOf(hex) !== -1) {
+          writeSharedGrant(hex);
           try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
           reveal(true);
           signalUnlocked();
@@ -105,19 +125,8 @@
       });
   }
 
-  // 게이트 초기화: 익명 접근 허용이거나 이미 이번 세션에서 열렸으면 통과,
-  // 그 외에는 잠금화면을 띄우고 폼 제출을 unlock() 에 연결한다.
-  function initAuth() {
-    var allowAnon = !!window.MYMEMO_ALLOW_ANON;
-    var alreadyIn = false;
-    try { alreadyIn = sessionStorage.getItem(UNLOCK_KEY) === "1"; } catch (e) {}
-
-    if (allowAnon || alreadyIn) {
-      reveal(false);
-      window.__mymemoUnlocked = true; // app.js 가 즉시 로드되도록 동기 설정
-      return;
-    }
-
+  // 게이트(잠금 화면)를 보여주고 폼 제출을 unlock() 에 연결한다.
+  function showGate() {
     document.body.classList.add("locked");
     loadAccessDigests(); // 미리 받아두어 첫 제출을 빠르게
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 100);
@@ -127,6 +136,31 @@
         unlock();
       });
     }
+  }
+
+  // 게이트 초기화: 익명 접근 허용이거나 공통 키에 허용된 digest 가 있으면 통과,
+  // 그 외에는 잠금화면을 띄운다.
+  function initAuth() {
+    var allowAnon = !!window.MYMEMO_ALLOW_ANON;
+
+    if (allowAnon) {
+      reveal(false);
+      window.__mymemoUnlocked = true; // app.js 가 즉시 로드되도록 동기 설정
+      return;
+    }
+
+    var saved = readSharedGrant();
+    if (!saved) { showGate(); return; }
+
+    // 공통 키의 digest 가 이 사이트의 현재 허용 목록에 있는지 대조한다.
+    loadAccessDigests().then(function (digests) {
+      if (digests.indexOf(saved) !== -1) {
+        reveal(false);
+        signalUnlocked();
+      } else {
+        showGate();
+      }
+    }).catch(function () { showGate(); });
   }
 
   // 외부에서 호출/디버그할 수 있도록 노출(선택적).
