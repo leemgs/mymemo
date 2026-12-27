@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="mymemo logo" width="100%">
+</p>
+
 # 📢 My Memo
 
 Git 저장소 기반의 **온라인 포스트잇/메모 홈페이지**입니다.
