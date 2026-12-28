@@ -519,7 +519,7 @@
       });
       return ghApi("POST", "/git/trees", { base_tree: b.treeSha, tree: tree })
         .then(function (t) { return ghApi("POST", "/git/commits", { message: message, tree: t.sha, parents: [b.commitSha] }); })
-        .then(function (c) { return ghApi("PATCH", "/git/refs/heads/" + encodeURIComponent(cfg.branch), { sha: c.sha }); });
+        .then(function (c) { return ghApi("PATCH", "/git/refs/heads/" + encodeURIComponent(cfg.branch), { sha: c.sha, force: false }); });
     });
   }
 
@@ -546,11 +546,12 @@
   }
 
   function commitFiles(message, changes, base) {
-    return commitFilesGraphql(message, changes, base).catch(function (e) {
-      console.warn("GraphQL commit failed; falling back to REST Git Data API", e);
-      // Do not reuse a possibly stale expected HEAD after a GraphQL conflict.
-      return warmGithubHead(true).then(function (freshBase) {
-        return commitFilesRest(message, changes, freshBase).then(function (ref) {
+    // Both protocols must use the same base as the prepared file changes.
+    // Refreshing HEAD after a conflict would replay a stale index onto new data.
+    return Promise.resolve(base || ghBase()).then(function (expected) {
+      return commitFilesGraphql(message, changes, expected).catch(function (e) {
+        console.warn("GraphQL commit failed; falling back to REST Git Data API", e);
+        return commitFilesRest(message, changes, expected).then(function (ref) {
           if (ref && ref.object && ref.object.sha) {
             githubHead = { commitSha: ref.object.sha, treeSha: null };
           }
@@ -584,16 +585,20 @@
       });
   }
   function memoIndexForWrite() {
-    // Save/update/delete can use the already loaded index instead of re-reading
-    // index.json before every commit. The commit itself remains protected by
-    // expectedHeadOid, so GitHub rejects stale writes instead of overwriting HEAD.
-    if (memosLoaded) return Promise.resolve(currentMemos.slice());
-    return githubList();
+    // Read the index at a specific commit, not from the UI cache or raw CDN.
+    // A simultaneous branch update then causes a non-fast-forward rejection.
+    return ghBase().then(function (base) {
+      return ghApi("GET", "/contents/" + cfg.dataDir + "/index.json?ref=" + encodeURIComponent(base.commitSha))
+        .then(function (res) { return [(JSON.parse(b64decode(res.content)).memos) || [], base]; })
+        .catch(function (e) {
+          if (e.status === 404) return [[], base];
+          throw e;
+        });
+    });
   }
 
   function githubCreate(payload) {
-    // Read the current index and the base branch state concurrently.
-    return Promise.all([memoIndexForWrite(), warmGithubHead()]).then(function (r) {
+    return memoIndexForWrite().then(function (r) {
       var memos = r[0], base = r[1];
       var id = newId(), attachments = [], changes = [];
       (payload.files || []).forEach(function (f, i) {
@@ -613,7 +618,7 @@
     });
   }
   function githubRemove(id) {
-    return Promise.all([memoIndexForWrite(), warmGithubHead()]).then(function (r) {
+    return memoIndexForWrite().then(function (r) {
       var memos = r[0], base = r[1];
       var memo = memos.filter(function (m) { return m.id === id; })[0];
       var changes = [{ path: cfg.dataDir + "/memo-" + id + ".json", remove: true }];
@@ -626,7 +631,7 @@
     });
   }
   function githubUpdate(id, payload) {
-    return Promise.all([memoIndexForWrite(), warmGithubHead()]).then(function (r) {
+    return memoIndexForWrite().then(function (r) {
       var memos = r[0], base = r[1];
       var idx = -1, existing = null;
       memos.forEach(function (m, i) { if (m.id === id) { existing = m; idx = i; } });

@@ -282,9 +282,13 @@ GIT_PUSH=true node server.js   # 커밋 후 원격으로 push까지
 
 ## 점검
 
-자동 테스트는 없습니다. 수정 후 문법만 빠르게 확인하려면:
+메모 저장 시 같은 커밋의 인덱스와 HEAD를 기준으로 쓰며, 다른 기기의 동시 커밋이 있으면
+기존 변경을 덮어쓰지 않고 저장 실패를 표시합니다. 목록을 새로고침한 뒤 다시 시도하세요.
+
+오프라인 회귀 테스트 및 수정 후 문법 검사:
 
 ```bash
+node tests/github-write.test.js
 for f in server.js docs/js/*.js docs/assets/site.js; do node --check "$f"; done
 ```
 
