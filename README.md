@@ -137,6 +137,7 @@ mymemo/
 │  ├─ css/style.css
 │  └─ js/
 │     ├─ auth.js             #   접근 플래그 (ALLOW_ANON / ALLOW_ANON_WRITE / 레거시 PASS_HASH)
+│     ├─ i18n.js             #   화면 문구 한국어/영어 전환
 │     └─ app.js              #   읽기/커밋, 목록·작성·수정·삭제, 지연 로딩, 검색/필터, 진행형 렌더
 ├─ data/                     # 메모 저장소 (여기에 커밋됩니다)
 │  ├─ index.json             #   경량 목록(제목·요약 snippet·태그·색상 등) — 전체 본문은 없음
@@ -145,7 +146,7 @@ mymemo/
 ├─ .github/workflows/
 │  └─ deploy.yml             # Pages(Actions) 배포 (토큰 미주입 · 배포 단계 자동 재시도)
 ├─ server.js                 # (선택) 로컬 자체 호스팅용 Node 서버 (JSON API + 정적 서빙)
-└─ package.json
+└─ package.json              # npm start = node server.js (Node 16+, 의존성 없음)
 ```
 
 > **슬림 인덱스**: `index.json`에는 본문 전체 대신 **요약(snippet, 약 180자) + `more` 플래그**만
@@ -159,7 +160,9 @@ mymemo/
 - 게이트 구현: `docs/assets/site.js`의 `initAuth()` / `unlock()`
 - 설정: `docs/config/access.json`에 접속 코드의 **SHA-256 해시(digest)만** 저장합니다(평문 비밀번호는 저장하지 않음).
 - 동작: 입력한 코드를 브라우저에서 SHA-256으로 해시한 뒤 `access.json`의 `digest` 값들과 비교해,
-  **하나라도 일치하면** `sessionStorage`에 접근 허용 상태를 기록하고 통과시킵니다.
+  **하나라도 일치하면** 그 digest를 `localStorage`의 leemgs.github.io 공통 키 `leemgs_pages_access_v1`에 기록하고 통과시킵니다
+  (막힌 환경은 `sessionStorage`로 폴백). 같은 origin의 다른 프로젝트 사이트와 허용 상태를 공유하며,
+  저장된 digest가 `access.json`에서 빠지면 다시 코드를 입력해야 합니다.
 - 여러 개의 코드를 동시에 운영할 수 있습니다(예: 관리자용 1개 + 게스트용 1개). 기본으로 2개가 설정되어 있으며,
   **운영 시에는 반드시 아래 절차로 교체**하세요. (공개 저장소 특성상 실제 코드 평문은 문서에 적지 않습니다.)
 
@@ -202,6 +205,12 @@ mymemo/
 
 > ⚠️ 정적 사이트라 브라우저에서만 검사하는 **가벼운 차단**입니다. 저장소가 공개면
 > 데이터/설정 파일에 URL로 직접 접근할 수 있으니 기밀 보호용이 아닙니다.
+
+### 익명 쓰기 (`ALLOW_ANON_WRITE`)
+
+⚙ 관리자 설정 → **✏️ 익명 쓰기**는 `docs/js/auth.js`의 `ALLOW_ANON_WRITE` 플래그를 커밋해 토글합니다.
+켜져 있으면 토큰이 없는 브라우저에서도 저장·수정·삭제 버튼이 활성화됩니다(현재 저장소의 값은 `true`).
+로컬 서버 모드에서는 토큰 없이 저장되지만, GitHub 모드에서는 쓰기 토큰이 없으면 GitHub API가 커밋 요청을 거부합니다.
 
 ## 토큰(PAT)으로 저장 활성화
 
@@ -268,7 +277,16 @@ GIT_PUSH=true node server.js   # 커밋 후 원격으로 push까지
 | DELETE | `/api/memos/:id` | 메모 삭제 + 커밋 |
 | PUT | `/api/password` | 접근 암호 해시 변경(auth.js 커밋) |
 | PUT | `/api/anon` | 익명 접근 토글(auth.js 커밋) |
+| PUT | `/api/anon-write` | 익명 쓰기 토글(auth.js 커밋) |
 | GET | `/data/...` | 메모 전체 본문·첨부 정적 서빙 |
+
+## 점검
+
+자동 테스트는 없습니다. 수정 후 문법만 빠르게 확인하려면:
+
+```bash
+for f in server.js docs/js/*.js docs/assets/site.js; do node --check "$f"; done
+```
 
 ## 문제 해결
 
