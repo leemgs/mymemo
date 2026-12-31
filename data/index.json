@@ -1,6 +1,16 @@
 {
   "memos": [
     {
+      "id": "20261231092553-o236",
+      "title": "Paper prompt - 참고문헌(reference) 검수하기",
+      "snippet": "현재 진행중인 논문들의  참고문헌 점검하세요.  참고문헌의 정확성/신뢰성 (오기, 오타, 미존재, 웹링크 정상여부, 논문문장과 참고문헌  내용 일치여부 등등)  문제되지 않도록  참고문헌 DOI·URL·서지를 라이브로 전수 검증해서 .bib/.tex/PDF까지 업데이트하고 github  main branch에 반영해.",
+      "more": false,
+      "tags": [],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2026-12-31T00:25:53.864Z"
+    },
+    {
       "id": "20261008104538-w1w0",
       "title": "논문 Prompt: ACL 학회의 제출규약 + 논문기여도 검사",
       "snippet": "ACL 학회의 논문 제출 규약상 desk reject 유발 요소가 남아 있는지 점검해줘. \nACL 학회 리뷰어들로부터 논문이 선택되어 accept되기 위해 남아 있는 todo들이 있는지 점검해주세요.",
