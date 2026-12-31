@@ -2,13 +2,14 @@
   "memos": [
     {
       "id": "20261231092553-o236",
-      "title": "Paper prompt - 참고문헌(reference) 검수하기",
+      "title": "논문 prompt : 참고문헌(reference) 검수하기",
       "snippet": "현재 진행중인 논문들의  참고문헌 점검하세요.  참고문헌의 정확성/신뢰성 (오기, 오타, 미존재, 웹링크 정상여부, 논문문장과 참고문헌  내용 일치여부 등등)  문제되지 않도록  참고문헌 DOI·URL·서지를 라이브로 전수 검증해서 .bib/.tex/PDF까지 업데이트하고 github  main branch에 반영해.",
       "more": false,
       "tags": [],
       "color": "",
       "attachments": [],
-      "createdAt": "2026-12-31T00:25:53.864Z"
+      "createdAt": "2026-12-31T00:25:53.864Z",
+      "updatedAt": "2026-12-31T00:26:14.963Z"
     },
     {
       "id": "20261008104538-w1w0",
