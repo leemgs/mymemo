@@ -1,3 +1,160 @@
 {
-  "memos": []
+  "memos": [
+    {
+      "id": "20240827105006-2e01",
+      "title": "Llama 3.1 모델 소개 및 Hyperstack 시작 가이드",
+      "snippet": "Llama3.1\n\n\n\nModels \n\nThese models come in three sizes: 8 billion, 70 billion and 405 billion parameters, each available in both base (pre-trained) and instruct-tuned versions. The ",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-08-27T10:50:06.000Z"
+    },
+    {
+      "id": "20240824230812-3fcf",
+      "title": "제1회 AI반도체 기술인재 선발대회 공고",
+      "snippet": "프롬프트:\n\n\n제1회 Ai반도체에 관심있는 반도체 전공자 또는 다양한 분야의 기술인재를 찾습니다.\n\n\nAI반도체 기술인재 선발대회는\n\nAI반도체 기술인재 선발대회는\n\n국내 최초로 최고의 기술인재를 발굴함과 동시에, AI반도체 기술 발전과 국내 산업 경쟁력 강화를 위한 첫 걸음이 되고자 합니다.\n\n참가자격\n\n대한민국 국적 ",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-08-24T23:08:12.000Z"
+    },
+    {
+      "id": "20240824222022-f012",
+      "title": "MEMO: 로우코드 앱 개발 공모전·말자할매 쇼·Code.i 피드백 등",
+      "snippet": "MEMO\n로우코드 앱 개발 공모전 - 플렉스튜디오로 모바일 앱 개발하고 상금 1,000만원도 받아가세요!\n\n기획서에는 앱 소개, 기획 의도, 앱 주요 기능 및 사용 방법, 기대 효과가 포함되어야 합니다.\n\n\n저는 어른신 모시고 분당 병원에 가기위해 먼저 일어 나겠습니다. 제가 70세 될때 아들이 AI한테 토스안하고 저두 ",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-08-24T22:20:22.000Z"
+    },
+    {
+      "id": "20240415054916-9642",
+      "title": "특허: 안드로이드 앱 제거 정책 메모리 관리 특허 조사 및 기타 메모",
+      "snippet": "특허\n\n\n[Web발신]\n▷ 쿠폰번호:  H7HXU6F8GE\n\n▷ 상품명:[배달의민족] 3만원권\n\n▷ 수량:1\n\n▷ 교환처:배달의민족\n\n▷ 유효기간:2024.07.31까지\n\n\n\n▷ 내용\n\n안녕하세요,\n\n\n\n인성정보가 제안하는 Dell PowerEdge 서버 프로모션에 참여해 주셔서 감사합니다.\n\n\n\n본 쿠폰은 재판매 금지하",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-04-15T05:49:16.000Z"
+    },
+    {
+      "id": "20240130120526-7e51",
+      "title": "CKA 시험·연간 R&D 지출 비교·스마트 IoT 제품 메모",
+      "snippet": "Did\n\nhttps://www.google.com/search?q=CKA+시험후에+https%3A%2F%2Ftest-takers.psiexams.com%2Flinux%2Fmanage%2Fmy-tests&oq=CKA+시험후에+https%3A%2F%2Ftest-takers.psiexams.com%2Flinux%2Fmanage",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-01-30T12:05:26.000Z"
+    },
+    {
+      "id": "20240110233958-03bc",
+      "title": "TMC5240-EVAL-KIT: 스테퍼 모터 IC의 우주함·IoT 프로젝트 활용 아이디어",
+      "snippet": "TMC5240-EVAL-KIT는 2상 스테퍼 모터를 구동하고 제어할 수 있는 스마트한 고성능 IC입니다 https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/tmc5240-eval.html. 이 키트는 다",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-01-10T23:39:58.000Z"
+    },
+    {
+      "id": "20240109092410-e59d",
+      "title": "SAMSUNG Research (논문) 연구소장님 피드백",
+      "snippet": "SAMSUNG Research  (논문)\n\n## 연구소장님 피드백\n연구소는 돈을 버는 곳은 목표가 못된다.\n연구소의 장점을 보완할 방법을 강구해라.\n\n0. 사업부 기술이전 (okay, 쓸수있는 기술을 이관해라)\n1. 기술상 no (22년부터 실적이 없다)\n2. 논문상 no (금상/대상 1개도 없다.)\n3. 특허 충족중 (",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2024-01-09T09:24:10.000Z"
+    },
+    {
+      "id": "20231113231232-729c",
+      "title": "Idea 근태 & ITExpert day 근태",
+      "snippet": "Idea 근태 & ITExpert day 근태\n\n\n1. 8시간 학습시간 활용 지원 안내(IDEA'8'On, 매월 1회(8시간 학습시간) 활용 가능) \n\n안내주소: https://mosaic.sec.samsung.net/kms/comty.do?comtyId=1520618814&menuId=1531187935&postId=2",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2023-11-13T23:12:32.000Z"
+    },
+    {
+      "id": "20231102080428-c13e",
+      "title": "MobiCom'23 논문집 링크 및 인재연/서천-수원 버스 운행시간",
+      "snippet": "https://www.dropbox.com/s/51mjbqherytnxgp/Proceedings%20of%20ACM%20MobiCom'23.pdf?dl=0\n\n## 버스 운행: 인재연/서천 <----> 수원사업장/중앙문, \n(월-목)\n17:35\n17:50\n18:10\n\n\n\n\n이상.",
+      "more": false,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2023-11-02T08:04:28.000Z"
+    },
+    {
+      "id": "20230922004754-c19c",
+      "title": "tanagement.co.kr 링크 및 이글루코퍼레이션 삼행시",
+      "snippet": "https://tanagement.co.kr/evwfvumuea\n\n\n안녕하세요, 이것은 Bing입니다. 당신의 질문에 답하기 위해, 저는 \"이글루\" 단어로 재치있고 의미있는 삼행시를 만들어보았습니다. 다음은 제가 만든 삼행시 4개입니다:\n\n\n\n•  이글루코퍼레이션은\n\n글로벌 보안 시장을\n루트하고 있습니다.\n\n\n•  이글루",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2023-09-22T00:47:54.000Z"
+    },
+    {
+      "id": "20230919001244-8866",
+      "title": "code.i 이벤트, VOC 접수방법",
+      "snippet": "## code.i 이벤트, voc 접수방법\n\n1. L/D preview 기능 게시판 (박유란님)\n\n2. NAS, SAM, 김기문님,  image uploader\n   - setting (NAS 특정폴더) \n\n3. 설치형 오픈소스 구글폼 (Limesurvey)\n  \n기업은행 \n0104-4005663   \n이민숙 님에게 이체",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2023-09-19T00:12:44.000Z"
+    },
+    {
+      "id": "20230906122818-a1fc",
+      "title": "Mobicom 2023 후원 문의",
+      "snippet": "Mobicom 2023 후원 문의, \n안녕하세요. 나는 Mobicom을 후원하는 것이 삼성전자의 모바일 경쟁력과 기술리더십에 큰 도움이 될것이라고  관련 부서에 제 의견을 보냈습니다. 그럼에도 불구하고, 나는 Mobicom학회가 삼성전자로부터 공식적인 후원을 얻기 위하여 담당부서에 이메일을 직접 보낼것을 추천합니다. 삼성",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2023-09-06T12:28:18.000Z"
+    },
+    {
+      "id": "20230831102446-3471",
+      "title": "SW Expert Summit 관련 미팅 메모 회의록",
+      "snippet": "sw expert  summit 관련 미팅 메모 회의록\n\n- 회의참석: 최광원님, 윤창식님, 임근식님\n- 회의일자: 10/30(월)  17:00\n- summit 장소: 모바일홀 예정\n- code.i 행사 결과물:  summit 후 code.i 홍보예정 (기술전략팀, 윤혜정님)\n- code.i 홍보 동영상: code.i 동",
+      "more": true,
+      "tags": [
+        "fastnote"
+      ],
+      "color": "",
+      "attachments": [],
+      "createdAt": "2023-08-31T10:24:46.000Z"
+    }
+  ]
 }
