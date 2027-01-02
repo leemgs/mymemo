@@ -112,6 +112,17 @@
       <div class="tag-filter" id="tagFilter" hidden></div>
     </div>
 
+    <!-- 기록 현황: 로드된 메모 목록의 개수·작성 시점만 집계(메모 내용은 표시하지 않음) — app.js renderMemoStats -->
+    <section class="memo-stats" id="memoStats" hidden aria-labelledby="memoStatsTitle">
+      <div class="memo-stats-head">
+        <h2 id="memoStatsTitle"></h2>
+        <div class="memo-stats-kpis" id="memoStatsKpis"></div>
+      </div>
+      <div class="memo-stats-cols" id="memoStatsCols" role="img"></div>
+      <div class="memo-stats-axis" id="memoStatsAxis" aria-hidden="true"></div>
+      <p class="memo-stats-note" id="memoStatsNote"></p>
+    </section>
+
     <!-- Loading state -->
     <div class="loading-state" id="loadingState" hidden>
       <div class="spinner" aria-hidden="true"></div>

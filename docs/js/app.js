@@ -918,6 +918,65 @@
     wrap.hidden = tags.length === 0;
   }
 
+  // 기록 현황: 현재 결과 목록의 개수·태그 유무·첨부 유무·작성 월(createdAt)만 센다. 제목·본문·태그 이름은 쓰지 않는다.
+  function renderMemoStats(list) {
+    var box = $("memoStats");
+    if (!box) return;
+    if (!currentMemos.length) { box.hidden = true; return; }
+    var en = currentLang === "en";
+    var months = {}, undated = 0, tagged = 0, withFiles = 0;
+    list.forEach(function (m) {
+      if ((m.tags || []).length) tagged++;
+      if ((m.attachments || []).length) withFiles++;
+      var k = /^\d{4}-\d{2}/.test(m.createdAt || "") ? String(m.createdAt).slice(0, 7) : null;
+      if (!k) { undated++; return; }
+      months[k] = (months[k] || 0) + 1;
+    });
+    var keys = Object.keys(months).sort();
+    var cols = [];
+    if (keys.length) {
+      var y = +keys[0].slice(0, 4), mo = +keys[0].slice(5, 7), last = keys[keys.length - 1];
+      for (var g = 0; g < 600; g++) {
+        var k = y + "-" + (mo < 10 ? "0" : "") + mo;
+        cols.push({ k: k, n: months[k] || 0 });
+        if (k === last) break;
+        mo++; if (mo > 12) { mo = 1; y++; }
+      }
+    }
+    var byYear = cols.length > 36;
+    if (byYear) {
+      var yc = {};
+      cols.forEach(function (c) { var yy = c.k.slice(0, 4); yc[yy] = (yc[yy] || 0) + c.n; });
+      cols = Object.keys(yc).sort().map(function (yy) { return { k: yy, n: yc[yy] }; });
+    }
+    var max = 1; cols.forEach(function (c) { if (c.n > max) max = c.n; });
+    $("memoStatsTitle").textContent = en ? "📈 Notes at a glance" : "📈 기록 현황";
+    var kpi = function (label, v) { return "<span>" + label + "<b>" + v + "</b></span>"; };
+    $("memoStatsKpis").innerHTML =
+      kpi(en ? "Shown" : "표시", list.length + " / " + currentMemos.length) +
+      kpi(en ? "Tagged" : "태그 있음", tagged) +
+      kpi(en ? "With files" : "첨부 있음", withFiles);
+    var colBox = $("memoStatsCols"), axis = $("memoStatsAxis");
+    if (!cols.length) {
+      colBox.innerHTML = ""; axis.innerHTML = "";
+    } else {
+      var step = cols.length > 12 ? Math.ceil(cols.length / 8) : 1;
+      colBox.innerHTML = cols.map(function (c) {
+        return '<div title="' + c.k + ": " + c.n + '"><b>' + (c.n || "") + '</b><i class="' + (c.n ? "" : "zero") + '" style="height:' + (c.n ? (c.n / max * 100).toFixed(1) : 2) + '%"></i></div>';
+      }).join("");
+      axis.innerHTML = cols.map(function (c, i) {
+        var lab = byYear ? c.k : c.k.slice(2, 4) + "." + c.k.slice(5);
+        return "<span>" + (i % step === 0 || i === cols.length - 1 ? lab : "") + "</span>";
+      }).join("");
+    }
+    colBox.setAttribute("aria-label", (en ? (byYear ? "Notes per year: " : "Notes per month: ") : (byYear ? "연도별 메모 수: " : "월별 메모 수: ")) +
+      cols.map(function (c) { return c.k + " " + c.n; }).join(", "));
+    $("memoStatsNote").textContent = en
+      ? "Columns count the notes in the current results by the month they were created" + (byYear ? " (grouped by year)" : "") + (undated ? "; " + undated + " without a date" : "") + ". Derived from the loaded note index; no note text is shown."
+      : "막대는 현재 결과의 메모를 작성 " + (byYear ? "연도" : "월") + "별로 센 값입니다" + (undated ? " · 작성 시각 없는 메모 " + undated + "개 제외" : "") + ". 산출: 불러온 메모 목록(index) · 메모 내용은 표시하지 않습니다.";
+    box.hidden = false;
+  }
+
   function applyFilter() {
     var q = activeQuery;
     var selTags = Object.keys(activeTags);
@@ -939,6 +998,7 @@
     var fb = $("filterBar");
     if (fb) fb.hidden = currentMemos.length === 0;
     renderedCount = 0;
+    renderMemoStats(filtered);
     render(filtered);
   }
 
