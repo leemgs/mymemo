@@ -38,6 +38,19 @@
 
 #memo-guide{margin:.9rem 0;max-width:none}
 #memo-guide:not([open]){padding:12px 16px}
+.memo-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:.75rem 0}
+.memo-path{box-sizing:border-box;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172b4d}
+.memo-path h3{font-size:1rem!important;color:#115e59!important}
+.memo-path ol{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.memo-path li{position:relative;padding:.6rem .75rem;border-left:4px solid #0f766e;border-radius:6px;background:#ecfdf5;line-height:1.5}
+.memo-path li+li::before{content:"↓";position:absolute;left:.5rem;top:-14px;color:#115e59;font-weight:750}
+.memo-path li b{display:block;color:#115e59}
+.memo-path li small{font-size:.85rem;color:#334155}
+.memo-path.memo-write li{background:#eff6ff;border-left-color:#2563eb}
+.memo-path.memo-write h3,.memo-path.memo-write li b,.memo-path.memo-write li+li::before{color:#1e40af}
+.memo-path-note{border-left:4px solid #b45309;background:#fff7ed;padding:.55rem .75rem;margin:.75rem 0!important;border-radius:6px}
+@media(max-width:540px){.memo-paths{gap:8px}.memo-path{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -107,17 +120,30 @@
     </div>
 
 
-<!-- Editorial visual summary: action-oriented reading guide. -->
+<!-- Editorial visual summary: two distinct, ordered paths; no note contents. -->
 <details class="doc-viz viz2" id="memo-guide">
   <summary>한눈에 사용법 / Quick actions</summary>
-  <p>메모를 찾는 경우와 새 메모를 작성하는 경우의 동작 경로를 구분했습니다. / Choose a path to find or create a note.</p>
-<div class="viz2-grid">
-<article class="viz2-cell"><span class="viz2-label">찾기 · Find</span><strong>검색 → 태그</strong><p>기존 메모의 제목·내용·태그를 검색하고 태그 필터로 좁힙니다. / Search title, text and tags; narrow by tag.</p></article>
-<article class="viz2-cell"><span class="viz2-label">읽기 · Review</span><strong>정렬 → 원문</strong><p>최신순·오래된순·제목순을 바꿔 메모를 비교합니다. / Sort by date or title and open the relevant note.</p></article>
-<article class="viz2-cell"><span class="viz2-label">기록 · Write</span><strong>+ → 새 메모</strong><p>오른쪽 아래 + 버튼에서 새 메모를 작성합니다. / Use the + button to create a note.</p></article>
-<article class="viz2-cell warning"><span class="viz2-label">상태 · Status</span><strong>연결 상태 확인</strong><p>로딩이나 오프라인 알림이 보이면 상태 안내를 먼저 확인합니다. / Check any loading or offline notice.</p></article>
-</div>
-  <p class="viz2-source">사용법 요약 / Guide based on the controls already shown on this page. <a href="https://github.com/leemgs/mymemo">프로젝트 / Project source</a>.</p>
+  <p>기존 메모를 읽는 경로와 새 메모를 저장하는 경로를 나눠 보세요. / Pick the workflow for reading or saving a note.</p>
+  <div class="memo-paths">
+    <section class="memo-path" aria-labelledby="memo-find-path">
+      <h3 id="memo-find-path">🔎 찾기 · Read</h3>
+      <ol>
+        <li><b>1 · 검색 / Search</b><small>목록에서 제목·요약·태그로 찾기 / Search the list by title, summary or tags.</small></li>
+        <li><b>2 · 좁히기 / Filter</b><small>태그 및 정렬 방식 선택 / Narrow results by tag and choose sort order.</small></li>
+        <li><b>3 · 원문 확인 / Open</b><small>카드를 열어 전체 본문 및 첨부파일 확인 / Open the note for its full text and attachments.</small></li>
+      </ol>
+    </section>
+    <section class="memo-path memo-write" aria-labelledby="memo-save-path">
+      <h3 id="memo-save-path">✍️ 기록 · Save</h3>
+      <ol>
+        <li><b>1 · 새 메모 / New note</b><small>오른쪽 아래 + 버튼 선택 / Open the editor using the + button.</small></li>
+        <li><b>2 · 내용 작성 / Compose</b><small>제목·본문·태그 및 필요한 첨부파일 / Enter text, tags and optional attachments.</small></li>
+        <li><b>3 · 저장 결과 확인 / Confirm save</b><small>저장 성공 여부를 확인한 뒤 목록에서 열기 / Check the save result, then open the note in the list.</small></li>
+      </ol>
+    </section>
+  </div>
+  <p class="memo-path-note"><b>연결 상태 / Connection status:</b> 로딩·오프라인·저장 오류가 보이면 안내를 먼저 확인하세요. 저장 요청만으로 성공을 뜻하지 않습니다. / A save request is not proof of success; check the status message.</p>
+  <p class="viz2-source">근거 / Source: 기존 화면 컨트롤과 <a href="https://github.com/leemgs/mymemo/blob/main/docs/README.md">문서의 데이터 흐름 및 기능 표 / documented data flow and feature table</a>. 이 안내는 메모 내용이나 연결 정보를 표시하지 않습니다.</p>
 </details>
     <!-- Memo grid -->
     <main class="memo-grid" id="memoGrid"></main>
