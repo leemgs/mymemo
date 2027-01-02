@@ -16,7 +16,30 @@
   <!-- Versioned URLs prevent GitHub Pages/mobile browser caches from keeping an
        older renderer after URL-link behavior is deployed. -->
   <link rel="stylesheet" href="css/style.css?v=20260817-malgun-gothic" />
-<style>.doc-viz{box-sizing:border-box;max-width:100%;margin:1.4rem auto;padding:1.15rem;border:1px solid #64748b;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}.doc-viz h2{margin:0 0 .8rem!important;font-size:clamp(1.05rem,2.6vw,1.45rem)!important;color:inherit!important;line-height:1.45}.doc-viz ol{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}.doc-viz li{position:relative;min-width:0;box-sizing:border-box;border:1px solid #94a3b8;border-top:4px solid #0f766e;padding:12px;border-radius:10px;background:#fff;color:#172b4d;list-style:none!important;margin:0!important}.doc-viz strong{display:block;font-size:.94rem;color:#115e59!important}.doc-viz .doc-viz-step{display:inline-block;border-radius:99px;background:#0f766e;color:white;font-weight:700;font-size:.77rem;padding:.15rem .5rem;margin-bottom:.4rem}.doc-viz p{font-size:.88rem;margin:.35rem 0 0!important;line-height:1.5;color:inherit!important}.doc-viz figcaption{font-size:.78rem;margin-top:.9rem;color:inherit;line-height:1.5}.doc-viz a{color:#075985!important;text-decoration:underline}.doc-viz a:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media(max-width:550px){.doc-viz{padding:.85rem}.doc-viz ol{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-viz li{padding:9px}}@media(max-width:350px){.doc-viz ol{grid-template-columns:1fr}}@media(prefers-color-scheme:dark){.doc-viz{background:#172033;color:#f1f5f9}.doc-viz li{background:#273449;color:#f1f5f9}.doc-viz strong,.doc-viz a{color:#99f6e4!important}}</style></head>
+<style>
+/* Editorial reading guide: content-specific visual hierarchy and mobile layout. */
+.viz2{margin:1rem auto;padding:clamp(1rem,3vw,1.6rem);border:1px solid #cbd5e1;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}
+.viz2 h2,.viz2 h3{margin:0 0 .6rem!important;color:inherit!important;line-height:1.4}
+.viz2 p{margin:.3rem 0 .6rem!important;line-height:1.6;font-size:.92rem;color:inherit!important}
+.viz2 .viz2-kicker{font-size:.73rem;letter-spacing:.055em;font-weight:800;text-transform:uppercase;color:#0f766e!important;margin-bottom:.5rem!important}
+.viz2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:.9rem 0}
+.viz2-cell{box-sizing:border-box;border:1px solid #cbd5e1;border-top:4px solid #0f766e;border-radius:11px;background:#fff;color:#172b4d;padding:14px;min-width:0}
+.viz2-cell strong{display:block;color:#115e59!important;font-size:1rem!important}
+.viz2-cell .viz2-label{padding:.2rem .45rem;margin:0 0 .5rem;border-radius:5px;display:inline-block;font-size:.75rem;line-height:1.4;font-weight:700;background:#ccfbf1;color:#115e59}
+.viz2-cell.warning{border-top-color:#9a3412}
+.viz2-cell.warning .viz2-label{background:#ffedd5;color:#9a3412}
+.viz2 a{color:#075985!important;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.viz2 a:focus-visible,.viz2 summary:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+.viz2 .viz2-source{font-size:.79rem!important;margin:.6rem 0 0!important;color:inherit!important}
+.viz2 summary{cursor:pointer;font-weight:750;font-size:1rem;padding:.25rem 0;line-height:1.4}
+.viz2 .viz2-separator{border:0;border-top:1px solid #cbd5e1;margin:1rem 0}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-theme="dark"]) .viz2{background:#f8fafc;color:#172b4d}}
+@media(max-width:540px){.viz2{padding:13px}.viz2-grid{gap:8px}}
+
+#memo-guide{margin:.9rem 0;max-width:none}
+#memo-guide:not([open]){padding:12px 16px}
+</style>
+</head>
 <body>
   <!-- Lock screen (soft access gate) -->
   <div class="lock-screen" id="lockScreen">
@@ -84,7 +107,18 @@
     </div>
 
 
-<!-- Editorial visual summary: existing page, no added data. --><figure class="doc-viz" aria-label="메모 관리 / Memo workflow"><h2>메모 관리 / Memo workflow</h2><ol><li><span class="doc-viz-step">01</span><strong>찾기 / Find</strong><p>검색 · Search</p></li><li><span class="doc-viz-step">02</span><strong>좁히기 / Filter</strong><p>태그 · Tags</p></li><li><span class="doc-viz-step">03</span><strong>정렬 / Sort</strong><p>최신·제목 · Date &amp; title</p></li><li><span class="doc-viz-step">04</span><strong>기록 / Note</strong><p>원문 확인 · Review</p></li></ol><figcaption>자료: 이 페이지의 기존 안내를 시각화한 요약입니다. <a href="https://github.com/leemgs/mymemo/blob/bd05d2dd0c23e67c9d16c3ad0a8e6fa1beadcbe3/docs/index.html">기준 페이지 원문</a> · 최신 요건과 실제 데이터는 본문의 원문 및 공식 링크를 확인하세요.</figcaption></figure>
+<!-- Editorial visual summary: action-oriented reading guide. -->
+<details class="doc-viz viz2" id="memo-guide">
+  <summary>한눈에 사용법 / Quick actions</summary>
+  <p>메모를 찾는 경우와 새 메모를 작성하는 경우의 동작 경로를 구분했습니다. / Choose a path to find or create a note.</p>
+<div class="viz2-grid">
+<article class="viz2-cell"><span class="viz2-label">찾기 · Find</span><strong>검색 → 태그</strong><p>기존 메모의 제목·내용·태그를 검색하고 태그 필터로 좁힙니다. / Search title, text and tags; narrow by tag.</p></article>
+<article class="viz2-cell"><span class="viz2-label">읽기 · Review</span><strong>정렬 → 원문</strong><p>최신순·오래된순·제목순을 바꿔 메모를 비교합니다. / Sort by date or title and open the relevant note.</p></article>
+<article class="viz2-cell"><span class="viz2-label">기록 · Write</span><strong>+ → 새 메모</strong><p>오른쪽 아래 + 버튼에서 새 메모를 작성합니다. / Use the + button to create a note.</p></article>
+<article class="viz2-cell warning"><span class="viz2-label">상태 · Status</span><strong>연결 상태 확인</strong><p>로딩이나 오프라인 알림이 보이면 상태 안내를 먼저 확인합니다. / Check any loading or offline notice.</p></article>
+</div>
+  <p class="viz2-source">사용법 요약 / Guide based on the controls already shown on this page. <a href="https://github.com/leemgs/mymemo">프로젝트 / Project source</a>.</p>
+</details>
     <!-- Memo grid -->
     <main class="memo-grid" id="memoGrid"></main>
 
